@@ -158,6 +158,7 @@ Users Who Submitted Data:
  - raphael@contoso.com
  - shawn@contoso.com
  - zac@contoso.com
+ ...
 ```
 
 ![Summary Graphs](example/results_by_event.png)

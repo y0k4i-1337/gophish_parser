@@ -76,14 +76,18 @@ class GophishParser:
                 blacklist_cidrs = [line for line in blacklist if "/" in line]
 
                 if "details" in df_opened.columns:
-                    df_opened["ip_address"] = df_opened["details"].apply(self._extract_ip)
+                    df_opened["ip_address"] = df_opened["details"].apply(
+                        self._extract_ip
+                    )
 
                     df_opened_filtered = df_opened[
                         ~df_opened["ip_address"].apply(
                             self._is_known_bot, args=(blacklist_ips, blacklist_cidrs)
                         )
                     ]
-                    return df_opened_filtered[["email"]].drop_duplicates(subset=["email"])
+                    return df_opened_filtered[["email"]].drop_duplicates(
+                        subset=["email"]
+                    )
         return df_opened[["email"]].drop_duplicates(subset=["email"])
 
     def get_clicked_link(self, blacklist_file: str | None = None) -> pd.DataFrame:
@@ -105,7 +109,9 @@ class GophishParser:
                         self._is_known_bot, args=(blacklist_ips, blacklist_cidrs)
                     )
                 ]
-                return df_clicked_filtered[["email", "time"]].drop_duplicates(subset=["email"])
+                return df_clicked_filtered[["email", "time"]].drop_duplicates(
+                    subset=["email"]
+                )
         return df_clicked[["email", "time"]].drop_duplicates(subset=["email"])
 
     def get_captured_session(self) -> pd.DataFrame:
@@ -291,7 +297,9 @@ class GophishParser:
                 plt.savefig("results_by_position.png", dpi=300)
         return fig
 
-    def get_milestones_timeline(self, blacklist_file: str|None = None) -> Dict[str, str]:
+    def get_milestones_timeline(
+        self, blacklist_file: str | None = None
+    ) -> Dict[str, str]:
         milestones = {}
         # Get time from first and last email sent
         df_sent = self.get_email_sent()
@@ -334,13 +342,17 @@ class GophishParser:
             last_event_time_tz = last_event_time.astimezone(tz)
             elapsed_time_to_last_event = last_event_time_tz - dt_first_tz
             if self.lang == "pt":
-                elapsed_time_to_last_event = str(elapsed_time_to_last_event).replace(
-                    "days", "dias"
-                ).replace("day", "dia")
+                elapsed_time_to_last_event = (
+                    str(elapsed_time_to_last_event)
+                    .replace("days", "dias")
+                    .replace("day", "dia")
+                )
             elif self.lang == "es":
-                elapsed_time_to_last_event = str(elapsed_time_to_last_event).replace(
-                    "days", "días"
-                ).replace("day", "día")
+                elapsed_time_to_last_event = (
+                    str(elapsed_time_to_last_event)
+                    .replace("days", "días")
+                    .replace("day", "día")
+                )
             milestones["last_event_time"] = last_event_time_tz.strftime(
                 "%Y-%m-%d %H:%M:%S %Z"
             )
@@ -349,7 +361,9 @@ class GophishParser:
             )
         return milestones
 
-    def print_summary_report(self, counts: Dict[str, int], additional_data: str|None = None):
+    def print_summary_report(
+        self, counts: Dict[str, int], additional_data: str | None = None
+    ):
         print("\n" + "=" * 30)
         print(self.translator.t("summary_report"))
         print("=" * 30)
@@ -465,4 +479,6 @@ if __name__ == "__main__":
                 output_prefix=args.output_prefix,
             )
 
-        gophish_parser.print_summary_report(counts)
+        gophish_parser.print_summary_report(
+            counts, additional_data=args.additional_data
+        )
