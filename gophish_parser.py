@@ -75,14 +75,15 @@ class GophishParser:
                 blacklist_ips = [line for line in blacklist if "/" not in line]
                 blacklist_cidrs = [line for line in blacklist if "/" in line]
 
-                df_opened["ip_address"] = df_opened["details"].apply(self._extract_ip)
+                if "details" in df_opened.columns:
+                    df_opened["ip_address"] = df_opened["details"].apply(self._extract_ip)
 
-                df_opened_filtered = df_opened[
-                    ~df_opened["ip_address"].apply(
-                        self._is_known_bot, args=(blacklist_ips, blacklist_cidrs)
-                    )
-                ]
-                return df_opened_filtered[["email"]].drop_duplicates(subset=["email"])
+                    df_opened_filtered = df_opened[
+                        ~df_opened["ip_address"].apply(
+                            self._is_known_bot, args=(blacklist_ips, blacklist_cidrs)
+                        )
+                    ]
+                    return df_opened_filtered[["email"]].drop_duplicates(subset=["email"])
         return df_opened[["email"]].drop_duplicates(subset=["email"])
 
     def get_clicked_link(self, blacklist_file: str | None = None) -> pd.DataFrame:
@@ -381,6 +382,9 @@ class GophishParser:
             return ip_address
         except json.JSONDecodeError:
             print("JSON decode error for details:", details)
+            return None
+        # Handle case where details is not a string (absent or malformed)
+        except TypeError:
             return None
 
     def _is_known_bot(

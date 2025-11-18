@@ -208,3 +208,4 @@ __marimo__/
 
 # local files
 *.png
+!example/*.png

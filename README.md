@@ -5,6 +5,7 @@
 - [About](#about)
 - [Getting Started](#getting_started)
 - [Usage](#usage)
+- [Examples](#examples)
 
 ## About <a name = "about"></a>
 
@@ -117,3 +118,48 @@ recorded. The file should contain a column named `email`.
 The `--positions-file` option allows you to provide a CSV file with `email` and
 `position` columns to analyze results by user roles. This will generate
 additional graphic showing results by position.
+
+## Examples <a name = "examples"></a>
+
+Example of output:
+
+```
+==============================
+Summary Report
+==============================
+First Email Sent at                                    : 2025-11-01 12:13:16 UTC
+Last Email Sent at                                     : 2025-11-08 12:14:13 UTC
+Elapsed Time between First and Last Email Sent         : 0:00:36.123456
+Last Event Time (Click or Submission) at               : 2025-11-08 12:28:35 UTC
+Elapsed Time between First Email and Last Event        : 6 days, 23:15:08.123456
+------------------------------
+Total Emails Sent             : 311 (100.00%)
+Total Emails Opened           :  47 (15.11%)
+Total Clicks                  :  44 (14.15%)
+Total Submissions             :  27 (8.68%)
+Total Captured Sessions       :  17 (5.47%)
+------------------------------
+Users Who Submitted Data:
+------------------------------
+ - anne@contoso.com
+ - antony@contoso.com
+ - beatrix@contoso.com
+ - bob@contoso.com
+ - carl@contoso.com
+ - christine@contoso.com
+ - doug@contoso.com
+ - dwaine@contoso.com
+ - isaac@contoso.com
+ - louise@contoso.com
+ - luke@contoso.com
+ - martha@contoso.com
+ - matt@contoso.com
+ - pablo@contoso.com
+ - raphael@contoso.com
+ - shawn@contoso.com
+ - zac@contoso.com
+```
+
+![Summary Graphs](example/results_by_event.png)
+
+![Results by Position](example/results_by_position.png)
