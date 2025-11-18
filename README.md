@@ -30,6 +30,10 @@ These instructions will get you a copy of the project up and running on your loc
 
 This script was tested with Python 3.14.
 
+You need to export the CSV file containing the GoPhish campaign events data by
+going to the GoPhish web interface, selecting the desired campaign, and
+clicking on `"Export CSV" > "Raw Events"`.
+
 ### Installing
 
 1. Clone the repository:
@@ -108,8 +112,8 @@ you can use the `--blacklist` option to filter out clicks from those IPs.
 
 The `--additional-data` option allows you to provide a CSV file with additional
 emails to be considered as having submitted data, even if they are not
-recorded.
+recorded. The file should contain a column named `email`.
 
-The `--positions-file` option allows you to provide a CSV file with email and
-position columns to analyze results by user roles. This will generate
+The `--positions-file` option allows you to provide a CSV file with `email` and
+`position` columns to analyze results by user roles. This will generate
 additional graphic showing results by position.
