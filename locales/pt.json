@@ -1,0 +1,22 @@
+{
+    "email_sent": "Email Enviado",
+    "email_opened": "Email Aberto",
+    "clicked_link": "Link Clicado",
+    "submitted_data": "Dados Enviados",
+    "captured_session": "Sessão Capturada",
+    "unique_submissions_by_position": "Envios Únicos x Cargo",
+    "position": "Cargo",
+    "unique_submissions": "Envios Únicos",
+    "summary_report": "Relatório Resumo",
+    "first_email_sent_at": "Primeiro Email Enviado às",
+    "last_email_sent_at": "Último Email Enviado às",
+    "elapsed_time_between_first_and_last_email_sent": "Tempo Decorrido entre Primeiro e Último Email Enviado",
+    "elapsed_time_between_first_email_and_last_event": "Tempo Decorrido entre Primeiro Email e Último Evento",
+    "last_event_time": "Horário do Último Evento (Clique ou Envio)",
+    "total_emails": "Total de Emails",
+    "total_emails_sent": "Total de Emails Enviados",
+    "total_emails_opened": "Total de Emails Abertos",
+    "total_clicks": "Total de Cliques",
+    "total_submissions": "Total de Submissões",
+    "total_captured_sessions": "Total de Sessões Capturadas"
+}
