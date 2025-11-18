@@ -16,6 +16,7 @@ import seaborn as sns
 from localization import get_translator
 from matplotlib import font_manager
 
+pd.options.mode.copy_on_write = True
 sns.set_theme(style="darkgrid")
 sns.set_palette("rocket")
 # Path to your Figtree TTF file
@@ -347,7 +348,7 @@ class GophishParser:
             )
         return milestones
 
-    def print_summary_report(self, counts: Dict[str, int]):
+    def print_summary_report(self, counts: Dict[str, int], additional_data: str|None = None):
         print("\n" + "=" * 30)
         print(self.translator.t("summary_report"))
         print("=" * 30)
@@ -361,6 +362,16 @@ class GophishParser:
             print(
                 f"{self.translator.t(event):30}: {count:3} ({count / counts['total_emails_sent'] * 100:.2f}%)"
             )
+
+        print("-" * 30)
+
+        # Print users who submitted data
+        df_submitted = self.get_submitted_data(additional_data=additional_data)
+        if not df_submitted.empty:
+            print(self.translator.t("user_submitted_data") + ":")
+            print("-" * 30)
+            for email in df_submitted["email"].sort_values().tolist():
+                print(f" - {email}")
 
     def _extract_ip(self, details: str) -> Any:
         try:

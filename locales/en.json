@@ -18,5 +18,6 @@
     "total_emails_opened": "Total Emails Opened",
     "total_clicks": "Total Clicks",
     "total_submissions": "Total Submissions",
-    "total_captured_sessions": "Total Captured Sessions"
+    "total_captured_sessions": "Total Captured Sessions",
+    "user_submitted_data": "Users Who Submitted Data"
 }
